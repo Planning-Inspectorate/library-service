@@ -9,7 +9,7 @@ pins_search_azure.settings:
 pins_search_azure.token_usage_report:
   path: '/admin/reports/pins-search-azure/token-usage'
   defaults:
-    _controller: '\Drupal\pins_search_azure\Controller\TokenUsageReportController::buildIndexUsagePage'
+    _form: '\Drupal\pins_search_azure\Form\TokenUsageReportForm'
     _title: 'PINS Azure Search Indexing Token Usage'
   requirements:
     _permission: 'administer pins azure search'
