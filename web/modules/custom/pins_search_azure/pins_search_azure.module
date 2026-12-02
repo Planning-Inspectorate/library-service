@@ -1,1 +1,10 @@
 <?php
+
+/**
+ * Implements hook_search_api_backend_info_alter().
+ */
+function pins_search_azure_search_api_backend_info_alter(array &$backend_info) {
+  if (isset($backend_info['search_api_aais'])) {
+    $backend_info['search_api_aais']['class'] = \Drupal\pins_search_azure\Plugin\search_api\backend\PinsAzureSearchBackend::class;
+  }
+}
