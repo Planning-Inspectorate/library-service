@@ -5,6 +5,7 @@ namespace Drupal\pins_search_azure\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Database\Connection;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\pins_search_azure\Services\TokenUsageSummary;
 
 /**
  * Displays Azure OpenAI token usage reports.
@@ -74,6 +75,9 @@ class TokenUsageReportController extends ControllerBase {
         '@count' => $row_count,
       ]),
     ];
+
+    $build['averages'] = TokenUsageSummary::build($total_sum, $row_count);
+    $build['#cache']['max-age'] = 0;
 
     $build['table'] = [
       '#type' => 'table',

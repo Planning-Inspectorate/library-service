@@ -8,6 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\pins_search_azure\Services\TokenUsageTracker;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\pins_search_azure\Services\TokenUsageSummary;
 
 /**
  * Displays indexing token usage with confirmed bulk deletion.
@@ -82,6 +83,11 @@ class TokenUsageReportForm extends FormBase {
       '#prefix' => '<p>',
       '#suffix' => '</p>',
     ];
+
+    $form['averages'] = TokenUsageSummary::build(
+      (int) ($totals['total_sum'] ?? 0),
+      (int) ($totals['row_count'] ?? 0)
+    );
 
     $header = [
       'index' => ['data' => $this->t('Index'), 'field' => 't.index_id'],
